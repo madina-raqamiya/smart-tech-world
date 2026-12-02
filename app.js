@@ -375,5 +375,5 @@
 
   updateSoundBtn(); render();
   window.__stw = { state: function () { return S; } };
-  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) { navigator.serviceWorker.register("sw.js").catch(function () {}); }
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) { var hadCtl = !!navigator.serviceWorker.controller; navigator.serviceWorker.register("sw.js").then(function (r) { try { r.update(); } catch (e) {} }).catch(function () {}); navigator.serviceWorker.addEventListener("controllerchange", function () { if (hadCtl && !window.__rl) { window.__rl = 1; location.reload(); } }); }
 })();
