@@ -116,9 +116,22 @@
   function render() {
     if (cleanup) { cleanup(); cleanup = null; }
     var r = route(); setActive(r.name);
+    var logged = false; try { logged = sessionStorage.getItem("stw_in") === "1"; } catch (e) { logged = !!window.__in; }
+    document.body.classList.toggle("login", !logged);
+    if (!logged) { vLogin(); document.title = "تسجيل الدخول | عالم التكنولوجيا الذكي"; return; }
     var V = { home: vHome, lessons: vLessons, lesson: vLesson, quizzes: vQuizzes, quiz: vQuiz, games: vGames, game: vGame, rewards: vRewards, about: vAbout };
     (V[r.name] || vHome)(r);
     document.title = "عالم التكنولوجيا الذكي | Smart Technology World";
+  }
+
+  /* ---------- تسجيل الدخول ---------- */
+  function vLogin() {
+    mount('<div class="loginbox"><img class="llogo" src="logo.svg" alt="شعار"><h1>عالم التكنولوجيا الذكي</h1><div class="en">Smart Technology World</div>' +
+      '<div class="lcard"><h2>تسجيل الدخول</h2><label for="nameIn">اسم الطالب</label>' +
+      '<input id="nameIn" type="text" maxlength="20" placeholder="اكتب اسمك هنا" value="' + esc(S.name || "") + '" autocomplete="off">' +
+      '<button class="btn big" data-act="login">دخول</button></div></div>');
+    var inp = document.getElementById("nameIn");
+    if (inp) inp.addEventListener("keydown", function (e) { if (e.key === "Enter") actions.login(); });
   }
 
   /* ---------- الصفحة الرئيسية ---------- */
@@ -128,13 +141,11 @@
     var hello = S.name ? "أهلاً بك يا " + esc(S.name) + "! 👋" : "أهلاً بك يا بطل التكنولوجيا! 👋";
     var nameBox = S.name ? "" : '<div class="namebox"><input id="nameIn" type="text" maxlength="20" placeholder="اكتب اسمك (اختياري)" aria-label="اسم الطالب"><button class="btn yellow" data-act="saveName">حفظ الاسم</button></div>';
     mount(
-      '<section class="hero"><img class="logo" src="assets/logo.svg" alt="شعار عالم التكنولوجيا الذكي">' +
-      "<h1>عالم التكنولوجيا الذكي</h1><div class=\"en\">Smart Technology World</div>" +
-      "<p>" + hello + " هنا تتعلم التكنولوجيا بطريقة ممتعة: دروس مبسطة، اختبارات سريعة، وألعاب تجمع منها النجوم والجوائز.</p>" + nameBox + "</section>" +
+      '<h2 class="hello">' + (S.name ? "أهلاً يا " + esc(S.name) : "أهلاً بك") + '</h2>' +
       '<div class="menu">' +
       '<a class="btn big yellow" href="#/lesson/' + nextLesson() + '">🚀 ابدأ التعلم</a>' +
       '<a class="btn" href="#/lessons">📖 الدروس</a><a class="btn teal" href="#/quizzes">✏️ الاختبارات</a>' +
-      '<a class="btn purple" href="#/games">🎮 الألعاب</a><a class="btn ghost" href="#/about">ℹ️ معلومات التطبيق</a></div>' +
+      '<a class="btn purple" href="#/games">🎮 الألعاب</a><a class="btn ghost" href="#/about">ℹ️ معلومات التطبيق</a><button class="btn ghost" data-act="logout" style="grid-column:1/-1">تسجيل الخروج</button></div>' +
       '<div class="stats"><div class="stat"><b>' + S.points + '</b><span>نقطة</span></div><div class="stat"><b>' + totalStars() + '</b><span>نجمة</span></div><div class="stat"><b>' + S.badges.length + '</b><span>شارة</span></div></div>' +
       '<div class="card"><div class="row" style="justify-content:space-between"><b>تقدمك في الدروس</b><span class="pill">' + S.lessons.length + " من " + D.lessons.length + '</span></div><div class="bar" style="margin-top:8px" role="progressbar" aria-valuenow="' + progressPct() + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + progressPct() + '%"></i></div></div>'
     );
@@ -301,6 +312,8 @@
 
   /* ---------- معالجة الأحداث ---------- */
   var actions = {
+    login: function () { var el = document.getElementById("nameIn"), v = el ? el.value.trim() : ""; if (!v) { toast("اكتب اسمك أولاً"); return; } S.name = v.slice(0, 20); save(); try { sessionStorage.setItem("stw_in", "1"); } catch (e) { window.__in = true; } sfx("ok"); location.hash = "#/"; render(); },
+    logout: function () { try { sessionStorage.removeItem("stw_in"); } catch (e) { window.__in = false; } location.hash = "#/"; render(); },
     saveName: function () { var v = document.getElementById("nameIn").value.trim(); if (v) { S.name = v.slice(0, 20); save(); sfx("ok"); render(); } },
     doneLesson: function (el) { var id = +el.dataset.id; if (S.lessons.indexOf(id) < 0) { S.lessons.push(id); addPoints(20); commit(); sfx("ok"); toast("أحسنت! +20 نقطة ⭐"); el.disabled = true; el.textContent = "✓ أنهيت هذا الدرس"; } },
     answer: function (el) {

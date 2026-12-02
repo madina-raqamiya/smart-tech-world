@@ -134,3 +134,62 @@ main{max-width:980px;margin:0 auto;padding:18px 14px 110px}
 .pill{display:inline-block;background:#ede9fe;color:var(--purple);border-radius:99px;padding:2px 12px;font-weight:700;font-size:.9rem}
 @media(max-width:380px){body{font-size:16px}.hero h1{font-size:1.55rem}.menu{gap:8px}.btn{padding:12px 10px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== نمط مبسط: ألوان مسطحة، بدون تدرجات أو ظلال ===== */
+:root{--sky:#3b9ddd;--sky2:#2b86c5;--purple:#6a4fc9;--purple2:#8b74e0;--teal:#1fae9f;--yellow:#ffe08a;--yellow2:#f5b82e;
+  --ink:#24304a;--muted:#6b7a90;--ok:#2e9e5b;--bad:#d94a56;--grad:#3b9ddd;--grad2:#1fae9f;--r:12px;--shadow:none;--line:#c9d8e8}
+body{font-family:Tahoma,Arial,"Noto Sans Arabic",sans-serif;background:#eef4fa;font-size:16px;line-height:1.75}
+.view{animation:none}
+.topbar{background:#3b9ddd;box-shadow:none;border-bottom:3px solid #2b86c5}
+.iconbtn{background:#fff;color:#24304a;border-radius:10px;border:2px solid #2b86c5}
+.iconbtn:hover{background:#eaf4fc}
+.nav a{border-radius:8px}
+.nav a.on,.nav a:hover{background:#2b86c5}
+.tabbar{box-shadow:none;border-top:2px solid var(--line);background:#fff}
+.tabbar a.on{background:#e6f1fb;color:#2b86c5;border-radius:8px}
+.hello{margin:6px 2px 2px;font-size:1.35rem;color:var(--ink)}
+.menu{margin-top:12px}
+.btn{border-radius:10px;box-shadow:none;background:#3b9ddd;border-bottom:4px solid #2b7fb8;padding:13px 16px;transition:none}
+.btn:hover{transform:none;background:#4aa8e6}
+.btn:active{transform:translateY(2px);border-bottom-width:2px}
+.btn.teal{background:#1fae9f;border-bottom-color:#168a7e}
+.btn.yellow{background:#f5b82e;color:#3b2c00;box-shadow:none;border-bottom-color:#c58f10}
+.btn.purple{background:#6a4fc9;border-bottom-color:#503aa3}
+.btn.ghost{background:#fff;color:#2b6fa3;border:2px solid var(--line);border-bottom:4px solid var(--line);box-shadow:none}
+.stat,.card,.tile,.sec,.badge{box-shadow:none;border:2px solid var(--line);border-radius:12px}
+.stat b{color:#6a4fc9}
+.bar{background:#dbe6f2;border-radius:8px}.bar i{background:#1fae9f;border-radius:8px}
+.card h2,.card h3,.sec h3{color:#2b6fa3}
+.tile{border-top:6px solid var(--c,var(--sky))}
+.tile:hover{transform:none;background:#f8fbff}
+.tile .tag{background:#d9f2e3;border-radius:6px}.tile .tag.gray{background:#e8eef5;border-radius:6px}
+.lesson-hero{background:var(--c);border-radius:12px;box-shadow:none}
+.lesson-hero svg{background:rgba(255,255,255,.25);border-radius:10px}
+.sec{border-inline-start:6px solid var(--teal)}
+.ex{background:#fff8dc;border:2px dashed #e5b93c;border-radius:12px}
+.fact{background:#e6f6fb;border:2px solid #8fd3e6;border-radius:12px}
+.dots i{background:#c9d8e8}.dots i.on{background:#6a4fc9;border-radius:6px}
+.opt,.step{background:#fff;border:2px solid var(--line);border-bottom-width:4px;border-radius:10px}
+.opt:hover:not([disabled]){background:#eaf4fc;border-color:#3b9ddd}
+.cell{border:2px solid var(--line);border-bottom-width:4px;border-radius:10px}
+.cell.sel{background:#eaf4fc;border-color:#3b9ddd;transform:none}
+.step .n{background:#e3ecf6;color:#2b6fa3}
+.badge{border:2px solid #f0c75c}.badge.locked{border-color:var(--line)}
+.toast{box-shadow:none;border-radius:10px;background:#24304a}
+.pill{background:#e6f1fb;color:#2b6fa3;border-radius:6px}
+.switch{border-radius:8px}.danger{border-radius:8px}
+.stmt{border-radius:10px}
+/* الصفحة الرئيسية بدون كارت الترحيب + شاشة الدخول */
+body.login .topbar,body.login .tabbar{display:none}
+body.login main{padding-top:40px}
+.loginbox{max-width:420px;margin:0 auto;text-align:center}
+.loginbox .llogo{width:96px;height:96px}
+.loginbox h1{font-size:1.6rem;margin:8px 0 0;color:#24304a}
+.loginbox .en{color:var(--muted);direction:ltr;font-weight:700;margin-bottom:18px}
+.lcard{background:#fff;border:2px solid var(--line);border-radius:12px;padding:20px;text-align:right}
+.lcard h2{margin:0 0 10px;color:#2b6fa3;text-align:center}
+.lcard label{display:block;font-weight:700;margin-bottom:4px}
+.lcard input{width:100%;border:2px solid var(--line);border-radius:8px;padding:11px 12px;font:inherit;margin-bottom:14px;background:#f9fcff;text-align:right}
+.lcard input:focus{outline:none;border-color:#3b9ddd;background:#fff}
+.lcard .btn{width:100%}
+#splash{background:#fff!important}
