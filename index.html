@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>عالم التكنولوجيا الذكي | Smart Technology World</title>
+<meta name="description" content="موقع تعليمي تفاعلي لطلاب المرحلة الإعدادية: دروس واختبارات وألعاب في التكنولوجيا.">
+<meta name="theme-color" content="#7c3aed">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="عالم التقنية">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#/"><img src="logo.svg" alt="شعار عالم التكنولوجيا الذكي"><span>عالم التكنولوجيا الذكي</span></a>
+  <nav class="nav" id="topnav">
+    <a href="#/" data-r="home">الرئيسية</a>
+    <a href="#/lessons" data-r="lessons">الدروس</a>
+    <a href="#/quizzes" data-r="quizzes">الاختبارات</a>
+    <a href="#/games" data-r="games">الألعاب</a>
+    <a href="#/rewards" data-r="rewards">إنجازاتي</a>
+  </nav>
+  <button class="iconbtn" id="soundBtn" aria-label="تشغيل أو إيقاف الصوت" title="الصوت">🔊</button>
+</header>
+<main id="app" class="view" tabindex="-1"></main>
+<nav class="tabbar" id="tabbar" aria-label="التنقل">
+  <a href="#/" data-r="home"><b>🏠</b>الرئيسية</a>
+  <a href="#/lessons" data-r="lessons"><b>📖</b>الدروس</a>
+  <a href="#/quizzes" data-r="quizzes"><b>✏️</b>الاختبارات</a>
+  <a href="#/games" data-r="games"><b>🎮</b>الألعاب</a>
+  <a href="#/rewards" data-r="rewards"><b>🏆</b>إنجازاتي</a>
+</nav>
+<noscript><p style="padding:20px;text-align:center">يلزم تفعيل JavaScript لتشغيل الموقع.</p></noscript>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
