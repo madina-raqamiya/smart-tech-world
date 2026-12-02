@@ -14,8 +14,28 @@
 <meta name="apple-mobile-web-app-title" content="عالم التقنية">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="style.css">
+<style id="splash-css">#splash{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:linear-gradient(#fff 0%,#f8fafc 60%,#eef2f7 100%);opacity:1;transition:opacity .5s ease;font-family:"Noto Kufi Arabic","Segoe UI",Tahoma,Arial,sans-serif;text-align:center;padding:0 24px}
+#splash.out{opacity:0;pointer-events:none}
+#splash .mark{width:min(46vw,200px);height:auto;filter:drop-shadow(0 8px 18px rgba(76,29,149,.18));animation:spIn .7s ease both}
+#splash h1{margin:0;font-size:clamp(20px,6vw,28px);font-weight:700;color:#1e1b4b;line-height:1.5;animation:spIn .7s .15s ease both}
+#splash p{margin:-14px 0 0;font-size:14px;letter-spacing:.08em;color:#64748b;animation:spIn .7s .25s ease both;direction:ltr}
+@keyframes spIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}</style>
 </head>
 <body>
+<div id="splash" role="presentation"><svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+<linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#14b8a6"/></linearGradient></defs>
+<circle cx="60" cy="60" r="56" fill="#fff"/>
+<circle cx="60" cy="60" r="52" fill="url(#g)"/>
+<ellipse cx="60" cy="60" rx="52" ry="20" fill="none" stroke="#fde68a" stroke-width="3" transform="rotate(-25 60 60)" opacity=".9"/>
+<rect x="30" y="34" width="60" height="40" rx="7" fill="#fff"/>
+<rect x="35" y="39" width="50" height="30" rx="4" fill="url(#t)"/>
+<path d="M60 44l3 7 7 1-5.500 5 1.600 7L60 60.500 53.900 64l1.600-7L50 52l7-1z" fill="#fde68a"/>
+<rect x="52" y="74" width="16" height="6" fill="#fff"/>
+<rect x="42" y="80" width="36" height="5" rx="2.500" fill="#fff"/>
+<circle cx="97" cy="35" r="5" fill="#fde68a"/><circle cx="22" cy="82" r="4" fill="#5eead4"/>
+</svg>
+<h1>عالم التكنولوجيا الذكي</h1><p>Smart Technology World</p></div>
 <header class="topbar">
   <a class="brand" href="#/"><img src="logo.svg" alt="شعار عالم التكنولوجيا الذكي"><span>عالم التكنولوجيا الذكي</span></a>
   <nav class="nav" id="topnav">
@@ -38,5 +58,6 @@
 <noscript><p style="padding:20px;text-align:center">يلزم تفعيل JavaScript لتشغيل الموقع.</p></noscript>
 <script src="data.js"></script>
 <script src="app.js"></script>
+<script>(function(){var s=document.getElementById("splash");if(!s)return;setTimeout(function(){s.classList.add("out");setTimeout(function(){s.remove()},600)},1700)})();</script>
 </body>
 </html>
