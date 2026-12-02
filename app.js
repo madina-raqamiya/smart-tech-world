@@ -126,10 +126,10 @@
 
   /* ---------- تسجيل الدخول ---------- */
   function vLogin() {
-    mount('<div class="loginbox"><img class="llogo" src="logo.svg" alt="شعار"><h1>عالم التكنولوجيا الذكي</h1><div class="en">Smart Technology World</div>' +
-      '<div class="lcard"><h2>تسجيل الدخول</h2><label for="nameIn">اسم الطالب</label>' +
+    mount(VIS.loginBg() + '<div class="loginbox">' + VIS.hero() + '<h1>عالم التكنولوجيا الذكي</h1><div class="en">Smart Technology World</div>' +
+      '<div class="lcard">' + VIS.userIcon() + '<h2>تسجيل الدخول</h2><label for="nameIn">اسم الطالب</label>' +
       '<input id="nameIn" type="text" maxlength="20" placeholder="اكتب اسمك هنا" value="' + esc(S.name || "") + '" autocomplete="off">' +
-      '<button class="btn big" data-act="login">دخول</button></div></div>');
+      '<button class="btn big" data-act="login">دخول ←</button></div></div>');
     var inp = document.getElementById("nameIn");
     if (inp) inp.addEventListener("keydown", function (e) { if (e.key === "Enter") actions.login(); });
   }
@@ -141,7 +141,7 @@
     var hello = S.name ? "أهلاً بك يا " + esc(S.name) + "! 👋" : "أهلاً بك يا بطل التكنولوجيا! 👋";
     var nameBox = S.name ? "" : '<div class="namebox"><input id="nameIn" type="text" maxlength="20" placeholder="اكتب اسمك (اختياري)" aria-label="اسم الطالب"><button class="btn yellow" data-act="saveName">حفظ الاسم</button></div>';
     mount(
-      '<h2 class="hello">' + (S.name ? "أهلاً يا " + esc(S.name) : "أهلاً بك") + '</h2>' +
+      '<h2 class="hello">' + (S.name ? "أهلاً يا " + esc(S.name) : "أهلاً بك") + '</h2>' + VIS.banner("home") +
       '<div class="menu">' +
       '<a class="btn big yellow" href="#/lesson/' + nextLesson() + '">🚀 ابدأ التعلم</a>' +
       '<a class="btn" href="#/lessons">📖 الدروس</a><a class="btn teal" href="#/quizzes">✏️ الاختبارات</a>' +
@@ -153,10 +153,10 @@
 
   /* ---------- الدروس ---------- */
   function vLessons() {
-    var h = '<div class="pagehead"><h1>📖 الدروس</h1></div><p class="sub">اختر درساً لتبدأ. الدروس المكتملة تظهر بعلامة خضراء.</p><div class="grid">';
+    var h = VIS.banner("lessons") + '<div class="pagehead"><h1>📖 الدروس</h1></div><p class="sub">اختر درساً لتبدأ. الدروس المكتملة تظهر بعلامة خضراء.</p><div class="grid">';
     D.lessons.forEach(function (l) {
       var done = S.lessons.indexOf(l.id) >= 0;
-      h += '<a class="tile" style="--c:' + l.color + '" href="#/lesson/' + l.id + '"><span class="tag' + (done ? "" : " gray") + '">' + (done ? "✓ مكتمل" : "جديد") + '</span><div class="ic">' + l.icon + "</div><h3>" + l.id + ". " + l.title + "</h3><p>" + l.summary + "</p></a>";
+      h += '<a class="tile" style="--c:' + l.color + '" href="#/lesson/' + l.id + '"><span class="tag' + (done ? "" : " gray") + '">' + (done ? "✓ مكتمل" : "جديد") + '</span><div class="ic">' + VIS.ico(l.svg) + "</div><h3>" + l.id + ". " + l.title + "</h3><p>" + l.summary + "</p></a>";
     });
     mount(h + "</div>");
   }
@@ -180,13 +180,13 @@
   /* ---------- الاختبارات ---------- */
   var Q = null;
   function vQuizzes() {
-    var h = '<div class="pagehead"><h1>✏️ الاختبارات</h1></div><p class="sub">أسئلة اختيار من متعدد، التصحيح فوري، وتحصل على نقاط عن كل إجابة صحيحة.</p><div class="grid">';
+    var h = VIS.banner("quizzes") + '<div class="pagehead"><h1>✏️ الاختبارات</h1></div><p class="sub">أسئلة اختيار من متعدد، التصحيح فوري، وتحصل على نقاط عن كل إجابة صحيحة.</p><div class="grid">';
     D.lessons.forEach(function (l) {
       var best = S.quiz[l.id];
-      h += '<a class="tile" style="--c:' + l.color + '" href="#/quiz/' + l.id + '"><div class="ic">' + l.icon + "</div><h3>اختبار: " + l.title + "</h3><p>" + D.quizzes[l.id].length + " أسئلة " + (best != null ? " · أفضل نتيجة " + best + "% " + stars(starsFor(best)) : "") + "</p></a>";
+      h += '<a class="tile" style="--c:' + l.color + '" href="#/quiz/' + l.id + '"><div class="ic">' + VIS.ico(l.svg) + "</div><h3>اختبار: " + l.title + "</h3><p>" + D.quizzes[l.id].length + " أسئلة " + (best != null ? " · أفضل نتيجة " + best + "% " + stars(starsFor(best)) : "") + "</p></a>";
     });
     var b = S.quiz.all;
-    h += '<a class="tile" style="--c:#facc15" href="#/quiz/all"><div class="ic">🏁</div><h3>الاختبار الشامل</h3><p>10 أسئلة من كل الدروس' + (b != null ? " · أفضل نتيجة " + b + "% " + stars(starsFor(b)) : "") + "</p></a></div>";
+    h += '<a class="tile" style="--c:#facc15" href="#/quiz/all"><div class="ic">' + VIS.ico("flag") + '</div><h3>الاختبار الشامل</h3><p>10 أسئلة من كل الدروس' + (b != null ? " · أفضل نتيجة " + b + "% " + stars(starsFor(b)) : "") + "</p></a></div>";
     mount(h);
   }
   function buildQuiz(id) {
@@ -232,10 +232,10 @@
     { id: "order", icon: "🔢", c: "#f59e0b", title: "رتّب خطوات الأمان الرقمي", d: "اضغط على الخطوات بالترتيب الصحيح." }
   ];
   function vGames() {
-    var h = '<div class="pagehead"><h1>🎮 الألعاب</h1></div><p class="sub">اجمع النقاط والنجوم، وافتح الشارات!</p><div class="grid">';
+    var h = VIS.banner("games") + '<div class="pagehead"><h1>🎮 الألعاب</h1></div><p class="sub">اجمع النقاط والنجوم، وافتح الشارات!</p><div class="grid">';
     GAMES.forEach(function (g) {
       var s = S.games[g.id];
-      h += '<a class="tile" style="--c:' + g.c + '" href="#/game/' + g.id + '"><div class="ic">' + g.icon + "</div><h3>" + g.title + "</h3><p>" + g.d + "</p><p>" + (s ? stars(s) : '<span class="pill">لم تُلعب بعد</span>') + "</p></a>";
+      h += '<a class="tile" style="--c:' + g.c + '" href="#/game/' + g.id + '"><div class="ic">' + VIS.ico(g.id) + "</div><h3>" + g.title + "</h3><p>" + g.d + "</p><p>" + (s ? stars(s) : '<span class="pill">لم تُلعب بعد</span>') + "</p></a>";
     });
     mount(h + "</div>");
   }
@@ -296,7 +296,7 @@
 
   /* ---------- الإنجازات ---------- */
   function vRewards() {
-    var h = '<div class="pagehead"><h1>🏆 إنجازاتي</h1></div><div class="stats"><div class="stat"><b>' + S.points + '</b><span>نقطة</span></div><div class="stat"><b>' + totalStars() + '</b><span>نجمة</span></div><div class="stat"><b>' + S.badges.length + "/" + D.badges.length + "</b><span>شارة</span></div></div><div class=\"badges\">";
+    var h = VIS.banner("rewards") + '<div class="pagehead"><h1>🏆 إنجازاتي</h1></div><div class="stats"><div class="stat"><b>' + S.points + '</b><span>نقطة</span></div><div class="stat"><b>' + totalStars() + '</b><span>نجمة</span></div><div class="stat"><b>' + S.badges.length + "/" + D.badges.length + "</b><span>شارة</span></div></div><div class=\"badges\">";
     D.badges.forEach(function (b) { var got = S.badges.indexOf(b.id) >= 0; h += '<div class="badge' + (got ? "" : " locked") + '"><div class="ic">' + (got ? b.icon : "🔒") + "</div><b>" + b.name + "</b><small>" + b.desc + "</small></div>"; });
     mount(h + "</div>");
   }

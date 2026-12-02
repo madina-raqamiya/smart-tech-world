@@ -193,3 +193,24 @@ body.login main{padding-top:40px}
 .lcard input:focus{outline:none;border-color:#3b9ddd;background:#fff}
 .lcard .btn{width:100%}
 #splash{background:#fff!important}
+
+/* ===== إضافات بصرية ===== */
+body{background-color:#eef4fa;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='8' cy='8' r='2' fill='%233b9ddd' opacity='.18'/%3E%3Ccircle cx='38' cy='34' r='2.500' fill='%236a4fc9' opacity='.14'/%3E%3Cpath d='M48 8h6M51 5v6' stroke='%231fae9f' stroke-width='2' opacity='.2'/%3E%3C/svg%3E")}
+.banner{display:block;width:100%;height:auto;aspect-ratio:360/110;border-radius:12px;margin:8px 0 6px;border:2px solid var(--line)}
+.ico{width:56px;height:56px;display:block}
+.tile .ic{margin-bottom:4px}
+.badge .ic{font-size:2.4rem}
+body.login{background:#241e6e}
+.loginbg{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+body.login main{padding-top:14px}
+.loginbox .loginhero{width:100%;max-width:300px;height:auto}
+.loginbox h1{color:#fff}.loginbox .en{color:#9fc6f5}
+.lcard{background:rgba(255,255,255,.08);border:2px solid #38bdf8;border-radius:16px;color:#fff;margin-top:12px;position:relative;padding-top:38px}
+.lcard .uicon{position:absolute;top:-32px;left:50%;transform:translateX(-50%);width:64px;height:64px}
+.lcard h2{color:#fff}
+.lcard label{color:#d7e6ff}
+.lcard input{background:#1b1a55;color:#fff;border:2px solid #38bdf8;border-radius:24px;box-shadow:0 0 10px rgba(56,189,248,.55);text-align:center}
+.lcard input::placeholder{color:#8fa6d8}
+.lcard input:focus{box-shadow:0 0 14px rgba(56,189,248,.9);background:#1b1a55}
+.lcard .btn{background:#f5b82e;color:#3b2c00;border-bottom-color:#c58f10;border-radius:24px}
+.tile .tag{inset-inline-start:auto;inset-inline-end:12px}
