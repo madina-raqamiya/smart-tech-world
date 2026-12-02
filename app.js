@@ -64,7 +64,7 @@
     for (var i = 0; i < 24; i++) { var s = document.createElement("i"); s.textContent = em[i % em.length]; s.style.left = Math.random() * 100 + "%"; s.style.animationDelay = Math.random() * 0.8 + "s"; c.appendChild(s); }
     document.body.appendChild(c); setTimeout(function () { c.remove(); }, 3500);
   }
-  function checkBadges() {
+  function checkBadges() { return;
     var have = S.badges, now = [];
     function give(id, cond) { if (cond && have.indexOf(id) < 0) { have.push(id); now.push(id); } }
     var qv = Object.keys(S.quiz).map(function (k) { return S.quiz[k]; });
@@ -103,7 +103,7 @@
   }
   function go(h) { location.hash = h; }
   function setActive(name) {
-    var map = { home: "home", lessons: "lessons", lesson: "lessons", quizzes: "quizzes", quiz: "quizzes", games: "games", game: "games", rewards: "rewards", about: "home" };
+    var map = { home: "home", lessons: "lessons", lesson: "lessons", quizzes: "quizzes", quiz: "quizzes", games: "games", game: "games", about: "home" };
     var cur = map[name] || "home";
     [].forEach.call(document.querySelectorAll("[data-r]"), function (a) { a.classList.toggle("on", a.getAttribute("data-r") === cur); });
   }
@@ -119,7 +119,7 @@
     var logged = false; try { logged = sessionStorage.getItem("stw_in") === "1"; } catch (e) { logged = !!window.__in; }
     document.body.classList.toggle("login", !logged);
     if (!logged) { vLogin(); document.title = "تسجيل الدخول | عالم التكنولوجيا الذكي"; return; }
-    var V = { home: vHome, lessons: vLessons, lesson: vLesson, quizzes: vQuizzes, quiz: vQuiz, games: vGames, game: vGame, rewards: vRewards, about: vAbout };
+    var V = { home: vHome, lessons: vLessons, lesson: vLesson, quizzes: vQuizzes, quiz: vQuiz, games: vGames, game: vGame, about: vAbout };
     (V[r.name] || vHome)(r);
     document.title = "عالم التكنولوجيا الذكي | Smart Technology World";
   }
@@ -146,7 +146,7 @@
       '<a class="btn big yellow" href="#/lesson/' + nextLesson() + '">🚀 ابدأ التعلم</a>' +
       '<a class="btn" href="#/lessons">📖 الدروس</a><a class="btn teal" href="#/quizzes">✏️ الاختبارات</a>' +
       '<a class="btn purple" href="#/games">🎮 الألعاب</a><a class="btn ghost" href="#/about">ℹ️ معلومات التطبيق</a><button class="btn ghost" data-act="logout" style="grid-column:1/-1">تسجيل الخروج</button></div>' +
-      '<div class="stats"><div class="stat"><b>' + S.points + '</b><span>نقطة</span></div><div class="stat"><b>' + totalStars() + '</b><span>نجمة</span></div><div class="stat"><b>' + S.badges.length + '</b><span>شارة</span></div></div>' +
+      '<div class="stats"><div class="stat"><b>' + S.points + '</b><span>نقطة</span></div><div class="stat"><b>' + totalStars() + '</b><span>نجمة</span></div></div>' +
       '<div class="card"><div class="row" style="justify-content:space-between"><b>تقدمك في الدروس</b><span class="pill">' + S.lessons.length + " من " + D.lessons.length + '</span></div><div class="bar" style="margin-top:8px" role="progressbar" aria-valuenow="' + progressPct() + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + progressPct() + '%"></i></div></div>'
     );
   }
@@ -293,13 +293,6 @@
   function setPts() { var e = document.getElementById("gp"); if (e) e.textContent = G.pts; }
   function fb(ok, text) { var e = document.getElementById("fb"); if (e) e.innerHTML = '<div class="feedback ' + (ok ? "ok" : "no") + '">' + text + "</div>"; }
   function showNext() { var e = document.getElementById("nextRow"); if (e) e.style.display = ""; }
-
-  /* ---------- الإنجازات ---------- */
-  function vRewards() {
-    var h = VIS.banner("rewards") + '<div class="pagehead"><h1>🏆 إنجازاتي</h1></div><div class="stats"><div class="stat"><b>' + S.points + '</b><span>نقطة</span></div><div class="stat"><b>' + totalStars() + '</b><span>نجمة</span></div><div class="stat"><b>' + S.badges.length + "/" + D.badges.length + "</b><span>شارة</span></div></div><div class=\"badges\">";
-    D.badges.forEach(function (b) { var got = S.badges.indexOf(b.id) >= 0; h += '<div class="badge' + (got ? "" : " locked") + '"><div class="ic">' + (got ? b.icon : "🔒") + "</div><b>" + b.name + "</b><small>" + b.desc + "</small></div>"; });
-    mount(h + "</div>");
-  }
 
   /* ---------- معلومات التطبيق ---------- */
   function vAbout() {
