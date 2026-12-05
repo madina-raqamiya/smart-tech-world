@@ -57,6 +57,15 @@
       cur.push(i); acc += hs[i];
     }
     if (cur.length) res.push(cur);
+    /* a page holding only a small heading looks empty: pull the next item up onto it */
+    for (var k = 0; k < res.length - 1; k++) {
+      var tot = res[k].reduce(function (a, idx) { return a + hs[idx]; }, 0);
+      if (tot < avail * 0.35 && res[k + 1].length === 1) {
+        res[k] = res[k].concat(res[k + 1]);
+        res.splice(k + 1, 1);
+        k--;
+      }
+    }
     return res;
   }
 
