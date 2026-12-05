@@ -228,3 +228,19 @@ body.vcenter{display:flex;flex-direction:column;min-height:100vh;min-height:100d
 body.vcenter main{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;padding-bottom:78px}
 body.vcenter.paging main{padding-bottom:212px}
 @media(min-width:760px){body.vcenter main{padding-bottom:90px}body.vcenter.paging main{padding-bottom:112px}}
+
+/* ===== no scrolling: the whole app is one fixed viewport ===== */
+html,body{height:100%;overflow:hidden;position:fixed;inset:0;overscroll-behavior:none;touch-action:manipulation}
+body{display:flex;flex-direction:column;min-height:0!important;height:100%}
+.topbar{position:static!important;flex:none}
+main#app{flex:1 1 auto;min-height:0;overflow:hidden;padding-bottom:0!important}
+.tabbar{position:static!important;flex:none}
+body.vcenter{display:flex;flex-direction:column;min-height:0!important}
+body.vcenter main{flex:1 1 auto;justify-content:flex-start!important;padding-bottom:0!important;min-height:0}
+body.paging main{padding-bottom:0!important}
+#pgbar{display:none;flex:none;align-items:center;justify-content:center;gap:16px;padding:6px 12px;
+  background:#fff;border-top:2px solid #e2e8f0;font-weight:800;font-size:.95rem;color:#334155;z-index:25}
+#pgbar.on{display:flex}
+#pgbar button{border:0;background:#3b9ddd;color:#fff;border-radius:10px;padding:4px 16px;font:inherit;font-weight:900;line-height:1.4;cursor:pointer}
+#pgbar button:disabled{opacity:.3}
+#pgInfo{min-width:56px;text-align:center;direction:ltr}

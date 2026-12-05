@@ -109,6 +109,7 @@
   }
   function mount(html) {
     app.innerHTML = html; app.classList.remove("view"); void app.offsetWidth; app.classList.add("view");
+    if (window.__pg) { window.__pg.run(true); setTimeout(function(){ window.__pg.run(true); }, 80); }
     window.scrollTo(0, 0);
   }
 
