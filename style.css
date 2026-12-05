@@ -214,3 +214,11 @@ body.login main{padding-top:14px}
 .lcard input:focus{box-shadow:0 0 14px rgba(56,189,248,.9);background:#1b1a55}
 .lcard .btn{background:#f5b82e;color:#3b2c00;border-bottom-color:#c58f10;border-radius:24px}
 .tile .tag{inset-inline-start:auto;inset-inline-end:12px}
+
+/* ====== شريط التنقل بين شرائح الدرس ====== */
+.pager{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));z-index:19;display:flex;align-items:center;gap:10px;
+  max-width:980px;margin:0 auto;padding:8px 12px;background:#fffffff2;border:2px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0}
+.pager .cnt{font-weight:800;color:var(--purple);min-width:64px;text-align:center;font-size:.95rem}
+.pager .btn{flex:1;min-width:0;padding:10px 12px;margin:0}
+body.paging main{padding-bottom:196px}
+@media(min-width:760px){.pager{bottom:0}}

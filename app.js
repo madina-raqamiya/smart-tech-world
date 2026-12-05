@@ -116,6 +116,8 @@
   function render() {
     if (cleanup) { cleanup(); cleanup = null; }
     var r = route(); setActive(r.name);
+    document.body.classList.toggle("paging", r.name === "lesson");
+    if (r.name !== "lesson") { LSN_ID = null; }
     var logged = false; try { logged = sessionStorage.getItem("stw_in") === "1"; } catch (e) { logged = !!window.__in; }
     document.body.classList.toggle("login", !logged);
     if (!logged) { vLogin(); document.title = "تسجيل الدخول | عالم التكنولوجيا الذكي"; return; }
@@ -160,20 +162,44 @@
     });
     mount(h + "</div>");
   }
+  /* ---------- الدرس: شريحة واحدة في كل شاشة ---------- */
+  var LSN = 0, LSN_ID = null, LSN_END = false;
+
+  function lessonSlides(l) {
+    var out = [{ k: "hero" }];
+    l.sections.forEach(function (s, i) { out.push({ k: "sec", i: i }); });
+    out.push({ k: "ex" });
+    out.push({ k: "fact" });
+    return out;
+  }
+
   function vLesson(r) {
     var id = parseInt(r.id, 10), l = D.lessons.filter(function (x) { return x.id === id; })[0];
     if (!l) return go("#/lessons");
-    var h = '<div class="lesson-hero" style="--c:' + l.color + '"><div class="pill" style="background:rgba(255,255,255,.3);color:#fff">الدرس ' + l.id + " من " + D.lessons.length + "</div><h1>" + l.icon + " " + l.title + "</h1>" + SV[l.svg] + "</div>";
-    l.sections.forEach(function (s) { h += '<section class="sec"><h3>' + s.h + "</h3><p>" + s.p + "</p></section>"; });
-    h += '<section class="ex"><h3>🔎 أمثلة</h3><ul>' + l.examples.map(function (e) { return "<li>" + e + "</li>"; }).join("") + "</ul></section>";
-    h += '<section class="fact"><b>💡 هل تعلم؟</b><br>' + l.fact + "</section>";
-    var done = S.lessons.indexOf(l.id) >= 0;
-    h += '<div class="nav-row">' +
-      '<button class="btn teal" data-act="doneLesson" data-id="' + l.id + '" id="doneBtn"' + (done ? " disabled" : "") + ">" + (done ? "✓ أنهيت هذا الدرس" : "✅ أنهيت الدرس (+20 نقطة)") + "</button>" +
-      '<a class="btn yellow" href="#/quiz/' + l.id + '">✏️ اختبر نفسك</a></div>';
-    h += '<div class="nav-row">' + (l.id > 1 ? '<a class="btn ghost" href="#/lesson/' + (l.id - 1) + '">→ الدرس السابق</a>' : '<a class="btn ghost" href="#/lessons">→ كل الدروس</a>') +
-      (l.id < D.lessons.length ? '<a class="btn purple" href="#/lesson/' + (l.id + 1) + '">الدرس التالي ←</a>' : '<a class="btn purple" href="#/games">إلى الألعاب 🎮</a>') + "</div>";
-    h += '<div class="dots">' + D.lessons.map(function (x) { return '<i class="' + (x.id === l.id ? "on" : "") + '"></i>'; }).join("") + "</div>";
+    var list = lessonSlides(l);
+    if (LSN_ID !== id) { LSN_ID = id; LSN = LSN_END ? list.length - 1 : 0; LSN_END = false; }
+    if (LSN < 0) LSN = 0;
+    if (LSN > list.length - 1) LSN = list.length - 1;
+    var cur = list[LSN], h = "";
+    if (cur.k === "hero") {
+      h += '<div class="lesson-hero" style="--c:' + l.color + '"><div class="pill" style="background:rgba(255,255,255,.3);color:#fff">الدرس ' + l.id + " من " + D.lessons.length + "</div><h1>" + l.icon + " " + l.title + "</h1>" + SV[l.svg] + "</div>";
+      h += '<p class="sub" style="margin-top:12px">' + l.summary + "</p>";
+    } else if (cur.k === "sec") {
+      var s = l.sections[cur.i];
+      h += '<section class="sec"><h3>' + s.h + "</h3><p>" + s.p + "</p></section>";
+    } else if (cur.k === "ex") {
+      h += '<section class="ex"><h3>🔎 أمثلة</h3><ul>' + l.examples.map(function (e) { return "<li>" + e + "</li>"; }).join("") + "</ul></section>";
+    } else {
+      h += '<section class="fact"><b>💡 هل تعلم؟</b><br>' + l.fact + "</section>";
+      var done = S.lessons.indexOf(l.id) >= 0;
+      h += '<div class="nav-row">' +
+        '<button class="btn teal" data-act="doneLesson" data-id="' + l.id + '" id="doneBtn"' + (done ? " disabled" : "") + ">" + (done ? "✓ أنهيت هذا الدرس" : "✅ أنهيت الدرس (+20 نقطة)") + "</button>" +
+        '<a class="btn yellow" href="#/quiz/' + l.id + '">✏️ اختبر نفسك</a></div>';
+      h += '<div class="dots">' + D.lessons.map(function (x) { return '<i class="' + (x.id === l.id ? "on" : "") + '"></i>'; }).join("") + "</div>";
+    }
+    var last = (LSN === list.length - 1);
+    var nextLabel = last ? (l.id < D.lessons.length ? "الدرس التالي ←" : "إلى الألعاب 🎮") : "التالي ←";
+    h += '<div class="pager"><button class="btn ghost" data-act="lPrev">→ السابق</button><span class="cnt">' + (LSN + 1) + " / " + list.length + '</span><button class="btn purple" data-act="lNext">' + nextLabel + "</button></div>";
     mount(h);
   }
 
@@ -314,6 +340,17 @@
       var all = document.querySelectorAll(".opt"); [].forEach.call(all, function (b, k) { b.disabled = true; if (q.opts[k].ok) b.classList.add("right"); });
       if (ok) { Q.score++; addPoints(10); sfx("ok"); } else { el.classList.add("wrong"); sfx("no"); }
       fb(ok, (ok ? pick(OKMSG) + " +10 نقاط" : pick(NOMSG)) + "<br>" + q.why); showNext();
+    },
+    lNext: function () {
+      var l = D.lessons.filter(function (x) { return x.id === LSN_ID; })[0]; if (!l) return go("#/lessons");
+      var list = lessonSlides(l);
+      if (LSN < list.length - 1) { LSN++; sfx("click"); vLesson({ id: String(l.id) }); return; }
+      if (l.id < D.lessons.length) { LSN_ID = null; go("#/lesson/" + (l.id + 1)); } else { go("#/games"); }
+    },
+    lPrev: function () {
+      var l = D.lessons.filter(function (x) { return x.id === LSN_ID; })[0]; if (!l) return go("#/lessons");
+      if (LSN > 0) { LSN--; sfx("click"); vLesson({ id: String(l.id) }); return; }
+      if (l.id > 1) { LSN_END = true; LSN_ID = null; go("#/lesson/" + (l.id - 1)); } else { go("#/lessons"); }
     },
     nextQ: function () { Q.i++; Q.answered = false; quizStep(); },
     retryQ: function () { Q = { id: Q.id, list: buildQuiz(Q.id), i: 0, score: 0, answered: false }; quizStep(); },
