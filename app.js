@@ -117,6 +117,7 @@
     if (cleanup) { cleanup(); cleanup = null; }
     var r = route(); setActive(r.name);
     document.body.classList.toggle("paging", r.name === "lesson");
+    document.body.classList.toggle("vcenter", r.name === "lesson" || r.name === "quiz" || r.name === "game");
     if (r.name !== "lesson") { LSN_ID = null; }
     var logged = false; try { logged = sessionStorage.getItem("stw_in") === "1"; } catch (e) { logged = !!window.__in; }
     document.body.classList.toggle("login", !logged);
