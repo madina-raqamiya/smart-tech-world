@@ -47,53 +47,53 @@
     return out;
   }
 
-  function build() {
-    items = collect();
-    var hs = items.map(h), res = [], cur = [], acc = 0, lastParent = null;
-    for (var i = 0; i < items.length; i++) {
-      if (cur.length && acc + hs[i] > avail) {
-        res.push(cur); cur = []; acc = 0;
-      }
-      cur.push(i); acc += hs[i];
+  function sum(a) { return a.reduce(function (x, y) { return x + y; }, 0); }
+
+  /* split the items, in order, into n consecutive groups so the tallest group is as short as possible */
+  function partition(hs, n) {
+    var N = hs.length, INF = 1e9, i, j, k;
+    if (n < 1 || n > N) return null;
+    var pre = [0];
+    for (i = 0; i < N; i++) pre.push(pre[i] + hs[i]);
+    var dp = [], cut = [];
+    for (k = 0; k <= n; k++) {
+      dp.push(new Array(N + 1).fill(INF));
+      cut.push(new Array(N + 1).fill(-1));
     }
-    if (cur.length) res.push(cur);
-    /* a page holding only a small heading looks empty: pull the next item up onto it */
-    for (var k = 0; k < res.length - 1; k++) {
-      var tot = res[k].reduce(function (a, idx) { return a + hs[idx]; }, 0);
-      if (tot < avail * 0.35 && res[k + 1].length === 1) {
-        res[k] = res[k].concat(res[k + 1]);
-        res.splice(k + 1, 1);
-        k--;
+    dp[0][0] = 0;
+    for (k = 1; k <= n; k++) {
+      for (i = 1; i <= N; i++) {
+        for (j = 0; j < i; j++) {
+          if (dp[k - 1][j] >= INF) continue;
+          var m = Math.max(dp[k - 1][j], pre[i] - pre[j]);
+          if (m < dp[k][i]) { dp[k][i] = m; cut[k][i] = j; }
+        }
       }
     }
-    return res;
+    if (dp[n][N] >= INF) return null;
+    var groups = [], at = N;
+    for (k = n; k >= 1; k--) { var j2 = cut[k][at]; groups.unshift([j2, at]); at = j2; }
+    return { max: dp[n][N], groups: groups };
   }
 
-  function clearScale() {
-    items.forEach(function (el) {
-      if (el.getAttribute('data-pgscaled') === '1') {
-        el.style.transform = ''; el.removeAttribute('data-pgscaled');
-      }
-    });
+  function clearZoom() {
+    items.forEach(function (el) { if (el.style.zoom) el.style.zoom = ''; });
   }
-  function scaleIt(el, s) {
-    el.style.transformOrigin = 'top center';
-    el.style.transform = 'scale(' + s.toFixed(3) + ')';
-    el.setAttribute('data-pgscaled', '1');
-  }
-  function fitSingle(p) {
-    clearScale();
+  function fitPage(p) {
+    clearZoom();
+    if (!pages.length) return;
     var els = pages[p].map(function (i) { return items[i]; });
-    var hs = els.map(h), sum = hs.reduce(function (a, b) { return a + b; }, 0);
-    if (sum <= avail) return;
-    var last = els[els.length - 1], lh = hs[hs.length - 1];
-    if (els.length === 1) {
-      if (lh > avail) scaleIt(last, Math.max(0.55, avail / lh));
-      return;
+    var s = sum(els.map(h));
+    if (!s) return;
+    var z = avail / s;
+    if (z > 1) z = 1;
+    if (z < 0.5) z = 0.5;
+    els.forEach(function (el) { el.style.zoom = z.toFixed(3); });
+    var s2 = sum(els.map(h));
+    if (s2 > avail + 1) {
+      var z2 = Math.max(0.35, z * (avail / s2));
+      els.forEach(function (el) { el.style.zoom = z2.toFixed(3); });
     }
-    var others = sum - lh;
-    var f = (avail - others) / lh;
-    if (f >= 0.7 && f < 1) scaleIt(last, f);
   }
 
   function show(p) {
@@ -102,8 +102,9 @@
     page = p;
     var on = {};
     pages[p].forEach(function (i) { on[i] = 1; });
+    clearZoom();
     items.forEach(function (el, i) { el.style.display = on[i] ? '' : 'none'; });
-    fitSingle(p);
+    fitPage(p);
     var info = document.getElementById('pgInfo');
     if (info) info.textContent = (p + 1) + ' / ' + pages.length;
     bar.querySelector('[data-pg=prev]').disabled = (p === 0);
@@ -113,25 +114,31 @@
   function reset() {
     items.forEach(function (el) {
       el.style.display = '';
-      if (el.getAttribute('data-pgscaled') === '1') { el.style.transform = ''; el.removeAttribute('data-pgscaled'); }
+      if (el.style.zoom) el.style.zoom = '';
     });
   }
 
   function run(toFirst) {
     ensureBar();
     reset();
-    bar.classList.add('on');
     avail = app.clientHeight - 4;
-    pages = build();
-    if (pages.length <= 1) {
-      bar.classList.remove('on');
-      avail = app.clientHeight - 4;
-      pages = build();
+    items = collect();
+    if (!items.length) { bar.classList.remove('on'); return; }
+    var hs = items.map(h), FLOOR = 0.6, chosen = null, n;
+    for (n = 1; n <= Math.min(items.length, 8); n++) {
+      var p = partition(hs, n);
+      if (p && p.max <= avail / FLOOR) { chosen = p; break; }
     }
+    if (!chosen) chosen = partition(hs, items.length);
+    pages = chosen.groups.map(function (g) {
+      var arr = [];
+      for (var i = g[0]; i < g[1]; i++) arr.push(i);
+      return arr;
+    });
     if (pages.length <= 1) {
       bar.classList.remove('on');
-      reset();
-      items = []; pages = []; page = 0;
+      page = 0;
+      fitPage(0);
       return;
     }
     bar.classList.add('on');
