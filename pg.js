@@ -89,10 +89,12 @@
     if (z > 1) z = 1;
     if (z < 0.5) z = 0.5;
     els.forEach(function (el) { el.style.zoom = z.toFixed(3); });
-    var s2 = sum(els.map(h));
-    if (s2 > avail + 1) {
-      var z2 = Math.max(0.35, z * (avail / s2));
-      els.forEach(function (el) { el.style.zoom = z2.toFixed(3); });
+    /* never leave the page taller than the box: shrink until it truly fits */
+    for (var k = 0; k < 4; k++) {
+      if (app.scrollHeight <= app.clientHeight + 1) break;
+      var cur = parseFloat(els[0].style.zoom) || 1;
+      var nz = Math.max(0.4, cur * (app.clientHeight / app.scrollHeight) * 0.99);
+      els.forEach(function (el) { el.style.zoom = nz.toFixed(3); });
     }
   }
 
